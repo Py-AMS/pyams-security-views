@@ -72,10 +72,16 @@ class PrincipalWidget(SelectWidget):
     placeholder = _("No selected principal")
     separator = '|'
 
+    _ajax_url = None
+
     @property
     def ajax_url(self):
-        return self.request.registry.settings.get(f'{REST_PRINCIPALS_SEARCH_ROUTE}_route.path',
-                                                  REST_PRINCIPALS_SEARCH_PATH)
+        return self._ajax_url or self.request.registry.settings.get(f'{REST_PRINCIPALS_SEARCH_ROUTE}_route.path',
+                                                                    REST_PRINCIPALS_SEARCH_PATH)
+
+    @ajax_url.setter
+    def ajax_url(self, value):
+        self._ajax_url = value
 
     @staticmethod
     def term_factory(value):
