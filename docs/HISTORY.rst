@@ -1,6 +1,10 @@
 Changelog
 =========
 
+2.4.1
+-----
+ - added setter to be able to change principals widgets AJAX URL property
+
 2.4.0
 -----
  - display inherited roles in protected object roles edit forms
