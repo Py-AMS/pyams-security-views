@@ -18,6 +18,24 @@ __docformat__ = 'restructuredtext'
 
 from zope.interface import Interface
 
+from pyams_table.interfaces import ITable
+
 
 class IInnerSecurityEditForm(Interface):
     """Inner security edit form marker interface"""
+
+
+class ILocalUsersSearchResultsTable(ITable):
+    """Local users search results table marker interface"""
+
+
+class ILocalUsersSearchResultsView(Interface):
+    """Local users search results view marker interface"""
+
+
+class IGroupsFolderGroupsTable(ITable):
+    """Groups folder groups table marker interface"""
+
+
+class IGroupsFolderGroupsView(Interface):
+    """Groups folder groups view marker interface"""

@@ -67,7 +67,7 @@ class ILoginConfiguration(Interface):
     open_registration = Bool(title=_("Enable free registration?"),
                              description=_("If 'Yes', any use will be able to create a new user "
                                            "account"),
-                             required=True,
+                             required=False,
                              default=False)
 
     users_folder = Choice(title=_("Users folder"),
@@ -91,7 +91,7 @@ class ILoginConfiguration(Interface):
 
     allow_password_reset = Bool(title=_("Allow password reset"),
                                 description=_("If 'Yes', users will be able reset their password"),
-                                required=True,
+                                required=False,
                                 default=False)
 
 

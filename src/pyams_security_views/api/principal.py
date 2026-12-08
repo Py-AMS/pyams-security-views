@@ -43,10 +43,10 @@ class PrincipalsSearchQuery(MappingSchema):
 
 class Principal(MappingSchema):
     """Principal result schema"""
-    id = SchemaNode(String(),
-                    description="Principal ID")
-    text = SchemaNode(String(),
-                      description="Principal title")
+    value = SchemaNode(String(),
+                       description="Principal ID")
+    label = SchemaNode(String(),
+                       description="Principal title")
 
 
 class PrincipalsList(SequenceSchema):
@@ -97,13 +97,13 @@ def get_principals(request):
     if not query:
         return {
             'status': STATUS.ERROR.value,
-            'message': "Missing arguments"
+            '@myams.message': "Missing arguments"
         }
     manager = query_utility(ISecurityManager)
     return {
         'status': STATUS.SUCCESS.value,
-        'results': [{
-            'id': principal.id,
-            'text': principal.title
+        'options': [{
+            'value': principal.id,
+            'label': principal.title
         } for principal in manager.find_principals(query)]
     }

@@ -24,7 +24,7 @@ from pyams_form.interfaces import DISPLAY_MODE
 from pyams_form.interfaces.form import IAJAXFormRenderer, IDataExtractedEvent
 from pyams_security.interfaces import IPlugin, ISecurityManager, IViewContextPermissionChecker
 from pyams_security.interfaces.base import MANAGE_SECURITY_PERMISSION
-from pyams_security_views.zmi import SecurityPluginsTable
+from pyams_security_views.zmi.interfaces import ISecurityPluginsTable
 from pyams_skin.interfaces.view import IModalAddForm, IModalEditForm
 from pyams_skin.viewlet.menu import MenuItem
 from pyams_utils.adapter import ContextAdapter, ContextRequestViewAdapter, adapter_config
@@ -32,8 +32,7 @@ from pyams_utils.registry import get_utility
 from pyams_utils.traversing import get_parent
 from pyams_utils.url import absolute_url
 from pyams_zmi.form import AdminModalAddForm, AdminModalEditForm
-from pyams_zmi.helper.event import get_json_table_row_add_callback, \
-    get_json_table_row_refresh_callback
+from pyams_zmi.helper.event import get_json_table_row_add_event, get_json_table_row_refresh_event
 from pyams_zmi.interfaces import IAdminLayer, IObjectLabel, TITLE_SPAN, TITLE_SPAN_BREAK
 from pyams_zmi.interfaces.form import IFormTitle
 from pyams_zmi.interfaces.table import ITableElementEditor
@@ -114,9 +113,9 @@ class SecurityPluginAddFormRenderer(ContextRequestViewAdapter):
             return None
         sm = get_utility(ISecurityManager)  # pylint: disable=invalid-name
         return {
-            'callbacks': [
-                get_json_table_row_add_callback(sm, self.request,
-                                                SecurityPluginsTable, changes)
+            '@myams.events': [
+                get_json_table_row_add_event(sm, self.request,
+                                             ISecurityPluginsTable, changes)
             ]
         }
 
@@ -184,5 +183,9 @@ class SecurityPluginPropertiesAJAXRenderer(ContextRequestViewAdapter):
         if not changes:
             return None
         sm = get_utility(ISecurityManager)  # pylint: disable=invalid-name
-        return get_json_table_row_refresh_callback(sm, self.request,
-                                                   SecurityPluginsTable, self.context)
+        return {
+            '@myams.events': [
+                get_json_table_row_refresh_event(sm, self.request,
+                                                 ISecurityPluginsTable, self.context)
+            ]
+        }

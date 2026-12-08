@@ -19,7 +19,7 @@ from datetime import datetime
 
 from pyramid.events import subscriber
 from pyramid.view import view_config
-from zope.interface import Interface, Invalid
+from zope.interface import Interface, Invalid, implementer
 
 from pyams_form.ajax import ajax_form_config
 from pyams_form.browser.checkbox import SingleCheckBoxFieldWidget
@@ -33,15 +33,17 @@ from pyams_security.interfaces import ISecurityManager, IViewContextPermissionCh
 from pyams_security.interfaces.base import MANAGE_SECURITY_PERMISSION
 from pyams_security.interfaces.plugin import ILocalUser, IUsersFolderPlugin, \
     USERS_FOLDER_PLUGIN_LABEL
-from pyams_security_views.zmi import SecurityPluginsTable
+from pyams_security_views.zmi.interfaces import ISecurityPluginsView
 from pyams_security_views.zmi.plugin import SecurityPluginAddForm, \
     SecurityPluginAddMenu, SecurityPluginPropertiesEditForm, security_plugin_edit_form_title
+from pyams_security_views.zmi.plugin.interfaces import ILocalUsersSearchResultsTable, ILocalUsersSearchResultsView
 from pyams_skin.interfaces.view import IModalAddForm, IModalEditForm
 from pyams_skin.schema.button import ActionButton, SubmitButton
 from pyams_skin.viewlet.actions import ContextAddAction
 from pyams_table.column import GetAttrColumn
 from pyams_table.interfaces import IColumn, IValues
 from pyams_utils.adapter import ContextAdapter, ContextRequestViewAdapter, adapter_config
+from pyams_utils.factory import factory_config
 from pyams_utils.registry import get_utility
 from pyams_utils.timezone import tztime
 from pyams_utils.traversing import get_parent
@@ -49,7 +51,7 @@ from pyams_utils.url import absolute_url
 from pyams_viewlet.viewlet import viewlet_config
 from pyams_zmi.form import AdminModalAddForm, AdminModalEditForm
 from pyams_zmi.helper.container import delete_container_element
-from pyams_zmi.helper.event import get_json_table_row_refresh_callback
+from pyams_zmi.helper.event import get_json_table_row_refresh_event
 from pyams_zmi.interfaces import IAdminLayer
 from pyams_zmi.interfaces.form import IFormTitle, IModalDisplayFormButtons, IModalEditFormButtons
 from pyams_zmi.interfaces.table import ITableElementEditor
@@ -63,7 +65,7 @@ from pyams_security_views import _  # pylint: disable=ungrouped-imports
 
 
 @viewlet_config(name='add-users-folder-plugin.menu',
-                context=ISecurityManager, layer=IAdminLayer, view=SecurityPluginsTable,
+                context=ISecurityManager, layer=IAdminLayer, view=ISecurityPluginsView,
                 manager=IContextAddingsViewletManager, weight=20,
                 permission=MANAGE_SECURITY_PERMISSION)
 class UsersFolderPluginAddMenu(SecurityPluginAddMenu):
@@ -104,7 +106,7 @@ class LocalUsersSearchForm(SearchForm):  # pylint: disable=abstract-method
     def back_url(self):
         """Form back URL getter"""
         manager = get_utility(ISecurityManager)
-        return absolute_url(manager, self.request, 'security-plugins.html')
+        return absolute_url(manager, self.request, 'admin#security-plugins.html')
 
 
 @pagelet_config(name='search.html',
@@ -117,11 +119,12 @@ class LocalUsersSearchView(SearchView):
     search_form = LocalUsersSearchForm
 
 
+@factory_config(ILocalUsersSearchResultsTable)
 class LocalUsersSearchResultsTable(Table):
     """Local users search results table"""
 
 
-@adapter_config(required=(IUsersFolderPlugin, IAdminLayer, LocalUsersSearchResultsTable),
+@adapter_config(required=(IUsersFolderPlugin, IAdminLayer, ILocalUsersSearchResultsTable),
                 provides=IValues)
 class LocalUsersSearchResultsValues(ContextRequestViewAdapter):
     """Local users search results values"""
@@ -130,12 +133,12 @@ class LocalUsersSearchResultsValues(ContextRequestViewAdapter):
     def values(self):
         """Local users search table results getter"""
         yield from self.context.get_search_results({
-            'query': self.request.params.get('form.widgets.query')
+            'query': self.request.get_param('form.widgets.query')
         })
 
 
 @adapter_config(name='login',
-                required=(IUsersFolderPlugin, IAdminLayer, LocalUsersSearchResultsTable),
+                required=(IUsersFolderPlugin, IAdminLayer, ILocalUsersSearchResultsTable),
                 provides=IColumn)
 class LocalUsersSearchLoginColumn(I18nColumnMixin, GetAttrColumn):
     """Local users search login column"""
@@ -147,7 +150,7 @@ class LocalUsersSearchLoginColumn(I18nColumnMixin, GetAttrColumn):
 
 
 @adapter_config(name='title',
-                required=(IUsersFolderPlugin, IAdminLayer, LocalUsersSearchResultsTable),
+                required=(IUsersFolderPlugin, IAdminLayer, ILocalUsersSearchResultsTable),
                 provides=IColumn)
 class LocalUsersSearchTitleColumn(I18nColumnMixin, GetAttrColumn):
     """Local users search title column"""
@@ -159,7 +162,7 @@ class LocalUsersSearchTitleColumn(I18nColumnMixin, GetAttrColumn):
 
 
 @adapter_config(name='email',
-                required=(IUsersFolderPlugin, IAdminLayer, LocalUsersSearchResultsTable),
+                required=(IUsersFolderPlugin, IAdminLayer, ILocalUsersSearchResultsTable),
                 provides=IColumn)
 class LocalUsersSearchEmailColumn(I18nColumnMixin, GetAttrColumn):
     """Local users search email column"""
@@ -171,7 +174,7 @@ class LocalUsersSearchEmailColumn(I18nColumnMixin, GetAttrColumn):
 
 
 @adapter_config(name='password',
-                required=(IUsersFolderPlugin, IAdminLayer, LocalUsersSearchResultsTable),
+                required=(IUsersFolderPlugin, IAdminLayer, ILocalUsersSearchResultsTable),
                 provides=IColumn)
 class LocalUsersSearchPasswordColumn(IconColumn):
     """Local users search password column"""
@@ -188,7 +191,7 @@ class LocalUsersSearchPasswordColumn(IconColumn):
 
 
 @adapter_config(name='active',
-                required=(IUsersFolderPlugin, IAdminLayer, LocalUsersSearchResultsTable),
+                required=(IUsersFolderPlugin, IAdminLayer, ILocalUsersSearchResultsTable),
                 provides=IColumn)
 class LocalUsersSearchActiveColumn(IconColumn):
     """Local users search active column"""
@@ -205,29 +208,34 @@ class LocalUsersSearchActiveColumn(IconColumn):
 
 
 @adapter_config(name='trash',
-                required=(IUsersFolderPlugin, IAdminLayer, LocalUsersSearchResultsTable),
+                required=(IUsersFolderPlugin, IAdminLayer, ILocalUsersSearchResultsTable),
                 provides=IColumn)
 class LocalUsersSearchTrashColumn(TrashColumn):
     """Local users search trash column"""
 
 
+@view_config(name='delete-element.json',
+             context=IUsersFolderPlugin,
+             request_type=IPyAMSLayer, request_method='POST',
+             permission=MANAGE_SECURITY_PERMISSION,
+             renderer='json')
+def delete_local_user(request):
+    """Local user delete view"""
+    return delete_container_element(request,
+                                    container_factory=IUsersFolderPlugin,
+                                    table_factory=ILocalUsersSearchResultsTable,
+                                    parent_intf=IUsersFolderPlugin)
+
+
 @pagelet_config(name='search-results.html',
                 context=IUsersFolderPlugin, layer=IPyAMSLayer,
-                permission=MANAGE_SECURITY_PERMISSION, xhr=True)
+                permission=MANAGE_SECURITY_PERMISSION)
+@implementer(ILocalUsersSearchResultsView)
 class LocalUsersSearchResultsView(SearchResultsView):
     """Local users search results view"""
 
     table_label = _("Search results")
-    table_class = LocalUsersSearchResultsTable
-
-
-@view_config(name='delete-element.json',
-             context=IUsersFolderPlugin, request_type=IPyAMSLayer,
-             permission=MANAGE_SECURITY_PERMISSION,
-             renderer='json', xhr=True)
-def delete_local_user(request):
-    """Local user delete view"""
-    return delete_container_element(request)
+    table_class = ILocalUsersSearchResultsTable
 
 
 #
@@ -307,8 +315,7 @@ class LocalUserAddFormRenderer(ContextRequestViewAdapter):
             return None
         return {
             'status': 'success',
-            'message': self.request.localizer.translate(_("New user was created "
-                                                          "successfully!"))
+            '@myams.message': self.request.localizer.translate(_("New user was created successfully!"))
         }
 
 
@@ -363,7 +370,7 @@ class LocalUserEditForm(AdminModalEditForm):
         translate = self.request.localizer.translate
         if 'change_password' in self.actions:
             action = self.actions['change_password']
-            action.add_class('btn-info mr-auto')
+            action.add_class('btn-info me-auto')
             action.href = absolute_url(self.context, self.request, 'change-password.html')
             action.modal_target = True
         if 'refresh' in self.actions:
@@ -453,9 +460,9 @@ class LocalUserEditFormApplyActionRenderer(ContextRequestViewAdapter):
             return None
         folder = get_parent(self.context, IUsersFolderPlugin)
         return {
-            'callbacks': [
-                get_json_table_row_refresh_callback(folder, self.request,
-                                                    LocalUsersSearchResultsTable, self.context)
+            '@myams.events': [
+                get_json_table_row_refresh_event(folder, self.request,
+                                                 ILocalUsersSearchResultsTable, self.context)
             ]
         }
 
@@ -473,13 +480,13 @@ class LocalUserEditFormRefreshActionRenderer(ContextRequestViewAdapter):
         folder = get_parent(self.context, IUsersFolderPlugin)
         return {
             'status': 'success',
-            'message': self.request.localizer.translate(_("This profile has been deactivated!"
-                                                          "<br /> "
-                                                          "A new activation code has been "
-                                                          "created and sent to this user!")),
-            'callbacks': [
-                get_json_table_row_refresh_callback(folder, self.request,
-                                                    LocalUsersSearchResultsTable, self.context)
+            '@myams.message': self.request.localizer.translate(_("This profile has been deactivated!"
+                                                                 "<br /> "
+                                                                 "A new activation code has been "
+                                                                 "created and sent to this user!")),
+            '@myams.events': [
+                get_json_table_row_refresh_event(folder, self.request,
+                                                 ILocalUsersSearchResultsTable, self.context)
             ]
         }
 
@@ -498,16 +505,19 @@ class LocalUserEditFormEnableActionRenderer(ContextRequestViewAdapter):
         folder = get_parent(self.context, IUsersFolderPlugin)
         return {
             'status': 'success',
-            'messagebox': {
-                'status': 'success',
-                'timeout': 10000,
-                'title': translate(_("Enabled user!")),
-                'icon': 'fas fa-info-circle',
-                'message': translate(_("User has been enabled and can now log-in!"))
-            },
-            'callbacks': [
-                get_json_table_row_refresh_callback(folder, self.request,
-                                                    LocalUsersSearchResultsTable, self.context)
+            '@myams.events': [
+                {
+                    'type': 'toast:show',
+                    'payload': {
+                        'variant': 'warning',
+                        'title': translate(_("Disabled user!")),
+                        'message': translate(_("User has been enabled and can now log-in!")),
+                        'icon': 'fa6/FaCircleInfo',
+                        'duration': 10000
+                    }
+                },
+                get_json_table_row_refresh_event(folder, self.request,
+                                                 ILocalUsersSearchResultsTable, self.context)
             ]
         }
 
@@ -526,16 +536,19 @@ class LocalUserEditFormDisableActionRenderer(ContextRequestViewAdapter):
         folder = get_parent(self.context, IUsersFolderPlugin)
         return {
             'status': 'success',
-            'messagebox': {
-                'status': 'warning',
-                'timeout': 10000,
-                'title': translate(_("Disabled user!")),
-                'icon': 'fas fa-info-circle',
-                'message': translate(_("User has been disabled and can't log in anymore!"))
-            },
-            'callbacks': [
-                get_json_table_row_refresh_callback(folder, self.request,
-                                                    LocalUsersSearchResultsTable, self.context)
+            '@myams.events': [
+                {
+                    'type': 'toast:show',
+                    'payload': {
+                        'variant': 'danger',
+                        'title': translate(_("Disabled user!")),
+                        'message': translate(_("User has been disabled and can't log in anymore!")),
+                        'icon': 'fa6/FaCircleInfo',
+                        'duration': 10000
+                    }
+                },
+                get_json_table_row_refresh_event(folder, self.request,
+                                                 ILocalUsersSearchResultsTable, self.context)
             ]
         }
 

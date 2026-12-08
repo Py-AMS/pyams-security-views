@@ -50,5 +50,9 @@ class ISecurityPluginsTable(ITable):
     """Security manager plugins table marker interface"""
 
 
+class ISecurityPluginsView(Interface):
+    """Security manager plugins view marker interface"""
+
+
 class ISecurityManagerPluginsWidget(IOrderedListWidget):
     """Security plugins ordering widget"""

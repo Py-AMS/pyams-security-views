@@ -29,11 +29,10 @@ from pyams_utils.adapter import ContextRequestViewAdapter, adapter_config
 from pyams_viewlet.manager import viewletmanager_config
 from pyams_viewlet.viewlet import viewlet_config
 from pyams_zmi.form import AdminEditForm, FormGroupChecker
-from pyams_zmi.helper.event import get_json_widget_refresh_callback
+from pyams_zmi.helper.event import get_json_widget_refresh_event
 from pyams_zmi.interfaces import IAdminLayer
 from pyams_zmi.zmi.interfaces import IConfigurationMenu
 from pyams_zmi.zmi.viewlet.menu import NavigationMenuItem
-
 
 __docformat__ = 'restructuredtext'
 
@@ -119,5 +118,11 @@ class LoginFormConfigurationRenderer(ContextRequestViewAdapter):
     def render(self, changes):
         """AJAX form renderer"""
         if changes and ('logo' in changes.get(ILoginConfiguration, ())):
-            return get_json_widget_refresh_callback(self.view, 'logo', self.request)
+            return {
+                'status': 'success',
+                '@myams.message': self.request.localizer.translate(self.view.success_message),
+                '@myams.events': [
+                    get_json_widget_refresh_event(self.view, 'logo', self.request)
+                ]
+            }
         return None

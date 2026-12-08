@@ -17,7 +17,7 @@ Internal groups management views and content providers.
 
 from pyramid.events import subscriber
 from pyramid.view import view_config
-from zope.interface import Interface, Invalid
+from zope.interface import Interface, Invalid, implementer
 
 from pyams_form.ajax import ajax_form_config
 from pyams_form.field import Fields
@@ -28,22 +28,23 @@ from pyams_security.interfaces import ISecurityManager, IViewContextPermissionCh
 from pyams_security.interfaces.base import MANAGE_SECURITY_PERMISSION
 from pyams_security.interfaces.plugin import GROUPS_FOLDER_PLUGIN_LABEL, IGroupsFolderPlugin, \
     ILocalGroup
-from pyams_security_views.zmi import SecurityPluginsTable
-from pyams_security_views.zmi.plugin import SecurityPluginAddForm, \
-    SecurityPluginAddMenu, SecurityPluginPropertiesEditForm, security_plugin_edit_form_title
+from pyams_security_views.zmi.interfaces import ISecurityPluginsView
+from pyams_security_views.zmi.plugin import SecurityPluginAddForm, SecurityPluginAddMenu, \
+    SecurityPluginPropertiesEditForm, security_plugin_edit_form_title
+from pyams_security_views.zmi.plugin.interfaces import IGroupsFolderGroupsTable, IGroupsFolderGroupsView
 from pyams_skin.interfaces.view import IModalAddForm, IModalEditForm
 from pyams_skin.viewlet.actions import ContextAddAction
 from pyams_table.column import GetAttrColumn
 from pyams_table.interfaces import IColumn
 from pyams_utils.adapter import ContextAdapter, ContextRequestViewAdapter, adapter_config
+from pyams_utils.factory import factory_config
 from pyams_utils.registry import get_utility
 from pyams_utils.traversing import get_parent
 from pyams_utils.url import absolute_url
 from pyams_viewlet.viewlet import viewlet_config
 from pyams_zmi.form import AdminModalAddForm, AdminModalEditForm
 from pyams_zmi.helper.container import delete_container_element
-from pyams_zmi.helper.event import get_json_table_row_add_callback, \
-    get_json_table_row_refresh_callback
+from pyams_zmi.helper.event import get_json_table_row_add_event, get_json_table_row_refresh_event
 from pyams_zmi.interfaces import IAdminLayer
 from pyams_zmi.interfaces.form import IFormTitle
 from pyams_zmi.interfaces.table import ITableElementEditor
@@ -57,7 +58,7 @@ from pyams_security_views import _  # pylint: disable=ungrouped-imports
 
 
 @viewlet_config(name='add-groups-folder-plugin.menu',
-                context=ISecurityManager, layer=IAdminLayer, view=SecurityPluginsTable,
+                context=ISecurityManager, layer=IAdminLayer, view=ISecurityPluginsView,
                 manager=IContextAddingsViewletManager, weight=30,
                 permission=MANAGE_SECURITY_PERMISSION)
 class GroupsFolderPluginAddMenu(SecurityPluginAddMenu):
@@ -89,6 +90,7 @@ class GroupsFolderPropertiesEditForm(SecurityPluginPropertiesEditForm):
 # Groups folder table view
 #
 
+@factory_config(IGroupsFolderGroupsTable)
 class GroupsFolderGroupsTable(Table):
     """Groups folders table"""
 
@@ -96,7 +98,7 @@ class GroupsFolderGroupsTable(Table):
 
 
 @adapter_config(name='title',
-                required=(IGroupsFolderPlugin, IAdminLayer, GroupsFolderGroupsTable),
+                required=(IGroupsFolderPlugin, IAdminLayer, IGroupsFolderGroupsTable),
                 provides=IColumn)
 class GroupsFolderGroupsTitleColumn(I18nColumnMixin, GetAttrColumn):
     """Groups folder groups title column"""
@@ -108,7 +110,7 @@ class GroupsFolderGroupsTitleColumn(I18nColumnMixin, GetAttrColumn):
 
 
 @adapter_config(name='trash',
-                required=(IGroupsFolderPlugin, IAdminLayer, GroupsFolderGroupsTable),
+                required=(IGroupsFolderPlugin, IAdminLayer, IGroupsFolderGroupsTable),
                 provides=IColumn)
 class GroupsFolderGroupsTrashColumn(TrashColumn):
     """Groups folder trash column"""
@@ -116,9 +118,23 @@ class GroupsFolderGroupsTrashColumn(TrashColumn):
     permission = MANAGE_SECURITY_PERMISSION
 
 
+@view_config(name='delete-element.json',
+             context=IGroupsFolderPlugin,
+             request_type=IPyAMSLayer, request_method='POST',
+             permission=MANAGE_SECURITY_PERMISSION,
+             renderer='json')
+def delete_group(request):
+    """Delete local group"""
+    return delete_container_element(request,
+                                    container_factory=IGroupsFolderPlugin,
+                                    table_factory=IGroupsFolderGroupsTable,
+                                    parent_intf=IGroupsFolderPlugin)
+
+
 @pagelet_config(name='search.html',
                 context=IGroupsFolderPlugin, layer=IPyAMSLayer,
                 permission=MANAGE_SECURITY_PERMISSION)
+@implementer(IGroupsFolderGroupsView)
 class GroupsFolderGroupsView(TableAdminView):
     """Groups folders view"""
 
@@ -133,18 +149,10 @@ class GroupsFolderGroupsView(TableAdminView):
     def back_url(self):
         """View back URL getter"""
         manager = get_utility(ISecurityManager)
-        return absolute_url(manager, self.request, 'security-plugins.html')
+        return absolute_url(manager, self.request, 'admin#security-plugins.html')
 
-    table_class = GroupsFolderGroupsTable
+    table_class = IGroupsFolderGroupsTable
     table_label = _("List of folder groups")
-
-
-@view_config(name='delete-element.json',
-             context=IGroupsFolderPlugin, request_type=IPyAMSLayer,
-             permission=MANAGE_SECURITY_PERMISSION, renderer='json', xhr=True)
-def delete_group(request):
-    """Delete local group"""
-    return delete_container_element(request)
 
 
 @adapter_config(required=(ILocalGroup, IAdminLayer, Interface),
@@ -165,8 +173,8 @@ class LocalGroupPermissionChecker(ContextAdapter):
 #
 
 @viewlet_config(name='add-group.action',
-                context=IGroupsFolderPlugin, layer=IAdminLayer,
-                view=GroupsFolderGroupsTable, manager=IToolbarViewletManager, weight=10,
+                context=IGroupsFolderPlugin, layer=IAdminLayer, view=IGroupsFolderGroupsView,
+                manager=IToolbarViewletManager, weight=10,
                 permission=MANAGE_SECURITY_PERMISSION)
 class LocalGroupAddAction(ContextAddAction):
     """Local group add action"""
@@ -224,9 +232,9 @@ class LocalGroupAddFormRenderer(ContextRequestViewAdapter):
         if not changes:
             return None
         return {
-            'callbacks': [
-                get_json_table_row_add_callback(self.context, self.request,
-                                                GroupsFolderGroupsTable, changes)
+            '@myams.events': [
+                get_json_table_row_add_event(self.context, self.request,
+                                             IGroupsFolderGroupsTable, changes)
             ]
         }
 
@@ -264,8 +272,8 @@ class LocalGroupEditFormRenderer(ContextRequestViewAdapter):
             return None
         folder = get_parent(self.context, IGroupsFolderPlugin)
         return {
-            'callbacks': [
-                get_json_table_row_refresh_callback(folder, self.request,
-                                                    GroupsFolderGroupsTable, self.context)
+            '@myams.events': [
+                get_json_table_row_refresh_event(folder, self.request,
+                                                 IGroupsFolderGroupsTable, self.context)
             ]
         }

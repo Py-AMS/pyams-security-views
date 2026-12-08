@@ -15,9 +15,10 @@
 This module defines widgets to select principals.
 """
 
-from zope.interface import implementer_only
+from zope.interface import implementer, implementer_only
 from zope.schema.vocabulary import SimpleTerm
 
+from myams_js.interfaces import IUIData
 from pyams_form.browser.select import SelectWidget
 from pyams_form.converter import SequenceDataConverter
 from pyams_form.interfaces import IDataConverter
@@ -65,6 +66,7 @@ class PrincipalDataConverter(SequenceDataConverter):
         return super().to_widget_value(value)
 
 
+@implementer(IUIData)
 @implementer_only(IPrincipalWidget)
 class PrincipalWidget(SelectWidget):
     """Principal widget"""
@@ -88,6 +90,14 @@ class PrincipalWidget(SelectWidget):
         """Selected principals terms factory"""
         return principal_term_factory(value)
 
+    @property
+    def ui_data(self):
+        return {
+            'props': {
+                'load_options_url': f'{self.ajax_url}?term={{query}}'
+            }
+        }
+
 
 @adapter_config(required=(IPrincipalField, IFormLayer),
                 provides=IFieldWidget)
@@ -100,6 +110,7 @@ def PrincipalFieldWidget(field, request):  # pylint: disable=invalid-name
 # Principals set widget
 #
 
+@implementer(IUIData)
 @implementer_only(IPrincipalsSetWidget)
 class PrincipalsSetWidget(PrincipalWidget):
     """Principals set widget"""

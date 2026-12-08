@@ -1,6 +1,11 @@
 Changelog
 =========
 
+3.0.0
+-----
+ - updated Python support for versionnn 3.9 to 3.15
+ - migrated to PyAMS v3
+
 2.4.1
 -----
  - added setter to be able to change principals widgets AJAX URL property

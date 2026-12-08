@@ -9,7 +9,8 @@ This package is composed of a set of utility functions, usable into any Pyramid 
 
     >>> import pprint
 
-    >>> from pyramid.testing import setUp, tearDown, DummyRequest
+    >>> from pyramid.testing import setUp, tearDown
+    >>> from pyams_utils.testing import DummyRequest
     >>> config = setUp(hook_zca=True)
     >>> config.registry.settings['zodbconn.uri'] = 'memory://'
 
@@ -161,7 +162,8 @@ Principals searching API
     >>> from pyams_security_views.api.principal import get_principals
     >>> request = DummyRequest(params={'term': 'admin'})
     >>> pprint.pprint(get_principals(request))
-    {'results': [{'id': 'system:admin', 'text': 'System manager authentication'}],
+    {'options': [{'label': 'System manager authentication',
+                  'value': 'system:admin'}],
      'status': 'success'}
 
 
@@ -207,15 +209,14 @@ Login form
     >>> print(output)
     <section class="rounded-lg ">
         <form class="ams-form "
-              id="login_form"
+              id="login_form_1"
               name="login_form"
               action="http://example.com"
               method="post"
               data-async
               data-ams-modules="form plugins"
               data-ams-data='{"ams-warn-on-change": false, "ams-modules": "callbacks helpers", "ams-callback": "MyAMS.helpers.setLoginHash"}'>
-            <fieldset
-                class="border">
+            <fieldset class="border">
                 <legend>Please enter valid credentials</legend>
                 <input type="hidden"
                        id="login_form-widgets-hash"
@@ -255,21 +256,19 @@ Login form
                 </div>
             </fieldset>
             <footer>
-                <button
-                    type="submit"
-                    id="login_form-buttons-login"
-                    name="login_form.buttons.login"
-                    class="btn btn-primary submit-widget submitbutton-field "
-                    value="Connect"
-                    data-loading-test="Connect...">
+                <button type="submit"
+                        id="login_form-buttons-login"
+                        name="login_form.buttons.login"
+                        class="btn btn-primary submit-widget submitbutton-field "
+                        value="Connect"
+                        data-loading-test="Connect...">
                     Connect
                 </button>
-                <button
-                    type="reset"
-                    id="login_form-buttons-reset"
-                    name="login_form.buttons.reset"
-                    class="btn btn-light submit-widget resetbutton-field"
-                    value="Reset">Reset</button>
+                <button type="reset"
+                        id="login_form-buttons-reset"
+                        name="login_form.buttons.reset"
+                        class="btn btn-light submit-widget resetbutton-field"
+                        value="Reset">Reset</button>
             </footer>
         </form>
     </section>

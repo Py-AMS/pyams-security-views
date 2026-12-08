@@ -19,7 +19,7 @@ These views are automatically associated with Pyramid forbidden views.
 from pyramid.csrf import new_csrf_token
 from pyramid.decorator import reify
 from pyramid.events import subscriber
-from pyramid.httpexceptions import HTTPForbidden, HTTPFound
+from pyramid.httpexceptions import HTTPForbidden, HTTPFound, HTTPUnauthorized
 from pyramid.response import Response
 from pyramid.security import forget, remember
 from pyramid.view import forbidden_view_config, view_config
@@ -58,17 +58,20 @@ __docformat__ = 'restructuredtext'
 from pyams_security_views import _  # pylint: disable=ungrouped-imports
 
 
-@forbidden_view_config(request_type=IPyAMSLayer)
+@forbidden_view_config(request_type=IPyAMSLayer, renderer='json')
 def ForbiddenView(request):  # pylint: disable=invalid-name
     """Default forbidden view"""
-    request.session[LOGIN_REFERER_KEY] = request.url
-    return HTTPFound('login.html?forbidden=true')
+    request.response.status = HTTPUnauthorized.code
+    return {
+        'status': 'error',
+        'message': _("Authentication required")
+    }
 
 
 @forbidden_view_config(request_type=IPyAMSLayer, renderer='json', xhr=True)
 def ForbiddenAJAXView(request):  # pylint: disable=invalid-name
     """AJAX forbidden view"""
-    request.response.status = HTTPForbidden.code
+    request.response.status = HTTPUnauthorized.code
     return {
         'status': 'modal',
         'location': 'login-dialog.html?forbidden=true'
@@ -108,7 +111,7 @@ class LoginForm(AddForm):
     @reify
     def title(self):
         """Form title getter"""
-        if 'forbidden' in self.request.params:
+        if self.request.get_param('forbidden') is not None:
             return _("You must authenticate")
         return None
 
@@ -247,7 +250,7 @@ class LoginFormAJAXRenderer(ContextRequestViewAdapter):
     def render(self, changes):  # pylint: disable=unused-argument
         """AJAX form renderer"""
         status = {'status': 'redirect'}
-        hash = self.request.params.get('login_form.widgets.hash', '')
+        hash = self.request.get_param('login_form.widgets.hash', '')
         session = self.request.session
         if LOGIN_REFERER_KEY in session:
             status['location'] = f"{session[LOGIN_REFERER_KEY] or '/'}{hash}"
@@ -299,7 +302,7 @@ class LoginViewlet(Viewlet):
         """Configuration getter"""
         return ILoginConfiguration(self.request.root, None)
 
-    def render(self):
+    def render(self, template_name=''):
         configuration = self.configuration
         if configuration:
             # pylint: disable=assignment-from-no-return
@@ -335,7 +338,8 @@ class LoginFooterViewlet(LoginViewlet):
 
 
 @view_config(name='logout',
-             request_type=IPyAMSLayer)
+             request_type=IPyAMSLayer,
+             require_csrf=False)
 def logout(request):
     """Logout view"""
     headers = forget(request)

@@ -19,13 +19,16 @@ from pyramid.decorator import reify
 from pyramid.view import view_config
 from zope.interface import Interface, implementer
 
+from myams_js.interfaces import ITableColumnUIConfiguration
+from myams_js.ui import FieldMapping, get_icon_name, ui_config
 from pyams_layer.interfaces import IPyAMSLayer
 from pyams_pagelet.pagelet import pagelet_config
 from pyams_security.interfaces import ISecurityManager
 from pyams_security.interfaces.base import MANAGE_SECURITY_PERMISSION
 from pyams_security.interfaces.names import ADMIN_USER_NAME, INTERNAL_USER_NAME
 from pyams_security.interfaces.plugin import IDirectorySearchPlugin
-from pyams_security_views.zmi.interfaces import ISecurityManagerView, ISecurityMenu, ISecurityPluginsTable
+from pyams_security_views.zmi.interfaces import ISecurityManagerView, ISecurityMenu, ISecurityPluginsTable, \
+    ISecurityPluginsView
 from pyams_site.interfaces import ISiteRoot
 from pyams_table.interfaces import IColumn, IValues
 from pyams_utils.adapter import ContextRequestViewAdapter, adapter_config
@@ -40,8 +43,8 @@ from pyams_zmi.interfaces.table import ITableElementEditor
 from pyams_zmi.interfaces.viewlet import IControlPanelMenu
 from pyams_zmi.table import ActionColumn, IconColumn, NameColumn, Table, TableAdminView, \
     TableElementEditor, TrashColumn
+from pyams_zmi.ui.table import ActionColumnUIConfiguration
 from pyams_zmi.zmi.viewlet.menu import NavigationMenuItem
-
 
 __docformat__ = 'restructuredtext'
 
@@ -62,6 +65,16 @@ class SecurityManagerTableElementEditor(TableElementEditor):
         return TableElementEditor.__new__(cls)
 
 
+@ui_config(mappings={
+               'icon_class': FieldMapping('icon',
+                                          converter=get_icon_name),
+               'label': FieldMapping('label',
+                                     converter=lambda val, ctx, req: req.localizer.translate(val)),
+               'request': FieldMapping({
+                   'action.type': 'redirect',
+                   'action.target': lambda val, ctx: ctx.get_href()
+               })
+           })
 @viewlet_config(name='security.menu',
                 context=ISiteRoot, layer=IAdminLayer,
                 manager=IControlPanelMenu, weight=20,
@@ -101,7 +114,7 @@ class SecurityPluginsMenu(NavigationMenuItem):
 @pagelet_config(name='security-plugins.html',
                 context=ISecurityManager, layer=IPyAMSLayer,
                 permission=MANAGE_SECURITY_PERMISSION)
-@implementer(ISecurityManagerView)
+@implementer(ISecurityManagerView, ISecurityPluginsView)
 class SecurityPluginsView(TableAdminView):
     """Security plug-ins view"""
 
@@ -109,11 +122,7 @@ class SecurityPluginsView(TableAdminView):
     table_class = ISecurityPluginsTable
     table_label = _("List of security plug-ins")
 
-    @property
-    def back_url(self):
-        """Form back URL getter"""
-        return absolute_url(self.request.root, self.request, 'admin#utilities.html')  # pylint: disable=no-member
-
+    back_url = '/admin#utilities.html'
     back_url_target = None
 
 
@@ -121,6 +130,7 @@ class SecurityPluginsView(TableAdminView):
 class SecurityPluginsTable(Table):
     """Security plug-ins table"""
 
+    sort_on = 1
     display_if_empty = True
 
     @reify
@@ -128,8 +138,7 @@ class SecurityPluginsTable(Table):
         attributes = super().data_attributes
         sm = get_utility(ISecurityManager)  # pylint: disable=invalid-name
         attributes['table'].update({
-            'data-ams-location': absolute_url(sm, self.request),
-            'data-ams-order': '1,asc'
+            'data-ams-location': absolute_url(sm, self.request)
         })
         return attributes
 
@@ -152,17 +161,34 @@ class SecurityPluginSearchColumn(ActionColumn):
     """Security plug-in search column"""
 
     hint = _("Search into folder")
-    icon_class = 'fas fa-search'
+    icon_class = 'fas fa-magnifying-glass'
     weight = 1
 
     href = 'search.html'
     target = '#content'
     modal_target = False
 
+    def get_icon_class(self, item):
+        if IDirectorySearchPlugin.providedBy(item):
+            return self.icon_class
+        return None
+
     def render_cell(self, item):
         if IDirectorySearchPlugin.providedBy(item):
             return super().render_cell(item)
         return ''
+
+
+@adapter_config(required=(SecurityPluginSearchColumn, IAdminLayer),
+                provides=ITableColumnUIConfiguration)
+class SecurityPluginSearchColumnUIConfiguration(ActionColumnUIConfiguration):
+    """Security plug-in search column UI configuration"""
+
+    def get_column_config(self, **kwargs):
+        """Column configuration getter"""
+        for config in super().get_column_config(**kwargs):
+            config.get('actions', [])[-1]['update_history'] = False
+            yield config
 
 
 @adapter_config(name='name',
@@ -204,8 +230,12 @@ class SecurityPluginTrashColumn(TrashColumn):
 
 
 @view_config(name='delete-element.json',
-             context=ISecurityManager, request_type=IPyAMSLayer,
-             permission=MANAGE_SECURITY_PERMISSION, renderer='json', xhr=True)
+             context=ISecurityManager,
+             request_type=IPyAMSLayer, request_method='POST',
+             permission=MANAGE_SECURITY_PERMISSION,
+             renderer='json')
 def delete_security_plugin(request):
     """Delete security plugin"""
-    return delete_container_element(request)
+    return delete_container_element(request,
+                                    container_factory=ISecurityManager,
+                                    table_factory=ISecurityPluginsTable)

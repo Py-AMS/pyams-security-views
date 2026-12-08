@@ -21,36 +21,34 @@ from zope.component import getAdapters
 from zope.interface import Interface, implementer
 from zope.schema import getFieldNamesInOrder
 
+from myams_js.interfaces import IUIConfiguration
 from pyams_form.ajax import ajax_form_config
 from pyams_form.browser.checkbox import SingleCheckBoxFieldWidget
 from pyams_form.field import Fields
 from pyams_form.interfaces import DISPLAY_MODE, INPUT_MODE
-from pyams_form.interfaces.form import IGroup, IInnerSubForm
+from pyams_form.interfaces.form import IInnerSubForm
 from pyams_form.subform import InnerDisplayForm
-from pyams_i18n.interfaces import II18n
 from pyams_layer.interfaces import IPyAMSLayer
 from pyams_security.interfaces import IDefaultProtectionPolicy, IProtectedObject, IRolesPolicy
 from pyams_security.interfaces.base import IRole, MANAGE_ROLES_PERMISSION, MANAGE_SECURITY_PERMISSION, \
     VIEW_SYSTEM_PERMISSION
 from pyams_security_views.zmi.interfaces import IObjectSecurityMenu, IProtectedObjectRolesEditForm
-from pyams_skin.interfaces.view import IModalEditForm
 from pyams_skin.interfaces.viewlet import IHelpViewletManager
 from pyams_skin.viewlet.help import AlertMessage
 from pyams_template.template import template_config
-from pyams_utils.adapter import adapter_config
+from pyams_utils.adapter import ContextRequestAdapter, adapter_config
 from pyams_utils.interfaces import ICacheKeyValue
 from pyams_utils.list import boolean_iter
 from pyams_utils.registry import get_utility
 from pyams_utils.traversing import get_parent
 from pyams_viewlet.manager import viewletmanager_config
 from pyams_viewlet.viewlet import viewlet_config
-from pyams_zmi.form import AdminEditForm, AdminInnerDisplayForm, AdminModalEditForm, FormGroupSwitcher
+from pyams_zmi.form import AdminEditForm, AdminModalEditForm, FormGroupSwitcher
 from pyams_zmi.interfaces import IAdminLayer, TITLE_SPAN_BREAK
 from pyams_zmi.interfaces.form import IFormTitle
 from pyams_zmi.interfaces.viewlet import ISiteManagementMenu
 from pyams_zmi.utils import get_object_label
 from pyams_zmi.zmi.viewlet.menu import NavigationMenuItem
-
 
 __docformat__ = 'restructuredtext'
 
@@ -69,7 +67,7 @@ class ObjectSecurityMenu(NavigationMenuItem):
     """Object security menu"""
 
     label = _("User roles")
-    icon_class = 'fas fa-shield-alt'
+    icon_class = 'fas fa-shield-halved'
     href = '#object-roles.html'
 
 
@@ -191,7 +189,43 @@ class ParentRolesInnerForm(InnerDisplayForm):
             switcher.fields = fields
             switcher.update()
             yield switcher
-        
+
+    @property
+    def subforms(self):
+        yield from self.get_subforms()
+
+
+@adapter_config(required=(ParentRolesInnerForm, IAdminLayer),
+                provides=IUIConfiguration)
+class ParentRolesUIConfiguration(ContextRequestAdapter):
+    """Parent roles UI configuration"""
+    
+    def to_ui_config(self, **kwargs):
+        print(f" >>> ParentRolesUIConfiguration({self.context})")
+        form = self.context
+        translate = self.request.localizer.translate
+        has_subforms, subforms = boolean_iter(form.subforms)
+        if has_subforms:
+            kwargs['myams:ignore_frame'] = True
+            yield {
+                'component': 'ui.heading',
+                'props': {
+                    'level': 4,
+                    'text': translate(_("Inherited roles"))
+                }
+            }
+            yield {
+                'component': 'ui.div',
+                'props': {
+                    'bare': True,
+                    'content': [
+                        self.request.registry.queryMultiAdapter((subform, self.request),
+                                                                IUIConfiguration).to_ui_config(**kwargs)
+                        for subform in subforms
+                    ]
+                }
+            }
+
 
 #
 # Security policy views
