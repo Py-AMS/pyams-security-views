@@ -43,7 +43,7 @@ from pyams_security_views import _
 
 @viewlet_config(name='cors-configuration.menu',
                 context=ISecurityManager, layer=IAdminLayer,
-                manager=ISecurityMenu, weight=20,
+                manager=ISecurityMenu, weight=17,
                 permission=MANAGE_SECURITY_PERMISSION)
 class CORSConfigurationMenu(NavigationMenuItem):
     """CORS configuration menu"""
