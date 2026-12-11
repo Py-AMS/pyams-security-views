@@ -90,7 +90,8 @@ def get_login_buttons(interface, request):
 
 
 @ajax_form_config(name='login.html',
-                  layer=IPyAMSLayer)  # pylint: disable=abstract-method
+                  layer=IPyAMSLayer,
+                  ajax_xhr=True)  # pylint: disable=abstract-method
 @implementer(IModalFullPage, ILoginView, IObjectData)
 class LoginForm(AddForm):
     """Login form"""

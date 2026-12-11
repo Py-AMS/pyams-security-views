@@ -1,6 +1,14 @@
 Changelog
 =========
 
+3.0.2
+-----
+ - updated public login form AJAX predicate
+
+3.0.1
+-----
+ - updated position of CORS configuration menu
+
 3.0.0
 -----
  - updated Python support for versionnn 3.9 to 3.15
