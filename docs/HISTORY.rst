@@ -1,6 +1,14 @@
 Changelog
 =========
 
+3.0.4
+-----
+ - updated principals widget prompt message
+
+3.0.3
+-----
+ - technical branches merge of versions 3.0.1 and 3.0.2...
+
 3.0.2
 -----
  - updated public login form AJAX predicate

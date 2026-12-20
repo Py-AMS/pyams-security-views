@@ -1,23 +1,27 @@
 #
 # SOME DESCRIPTIVE TITLE
 # This file is distributed under the same license as the PACKAGE package.
-# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE 1.0\n"
-"POT-Creation-Date: 2025-01-19 10:34+0100\n"
+"POT-Creation-Date: 2026-12-19 21:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language: LANGUAGE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Lingua 4.15.0\n"
+"Generated-By: Lingua 4.16.2\n"
 
-#: ./src/pyams_security_views/widget/principal.py:72
+#: ./src/pyams_security_views/widget/principal.py:74
 msgid "No selected principal"
+msgstr ""
+
+#: ./src/pyams_security_views/widget/principal.py:75
+msgid "Enter text to search principals..."
 msgstr ""
 
 #: ./src/pyams_security_views/zmi/notifications.py:50
@@ -46,51 +50,56 @@ msgid ""
 "Please note that you don't have to set main site URL(s) below, only \"external\" URLs have to be defined."
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/policy.py:71
-#: ./src/pyams_security_views/zmi/policy.py:115
-#: ./src/pyams_security_views/zmi/policy.py:123
+#: ./src/pyams_security_views/zmi/policy.py:69
+#: ./src/pyams_security_views/zmi/policy.py:113
+#: ./src/pyams_security_views/zmi/policy.py:121
 msgid "User roles"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/policy.py:80
+#: ./src/pyams_security_views/zmi/policy.py:78
 msgid "Granted object roles"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/policy.py:148
+#: ./src/pyams_security_views/zmi/policy.py:146
 msgid "Roles are not defined for this context!"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/policy.py:206
-#: ./src/pyams_security_views/zmi/policy.py:216
+#: ./src/pyams_security_views/zmi/policy.py:214
+#: ./src/pyams_security_views/zmi/templates/parent-roles.pt:6
+msgid "Inherited roles"
+msgstr ""
+
+#: ./src/pyams_security_views/zmi/policy.py:240
+#: ./src/pyams_security_views/zmi/policy.py:250
 msgid "Security policy"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/policy.py:217
+#: ./src/pyams_security_views/zmi/policy.py:251
 msgid "Security policy management"
 msgstr ""
 
 #. Default: Security manager
-#: ./src/pyams_security_views/zmi/__init__.py:72
+#: ./src/pyams_security_views/zmi/__init__.py:85
 msgid "security-manager-menu"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/__init__.py:95
+#: ./src/pyams_security_views/zmi/__init__.py:108
 msgid "Security"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/__init__.py:108
+#: ./src/pyams_security_views/zmi/__init__.py:121
 msgid "Security plug-ins"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/__init__.py:110
+#: ./src/pyams_security_views/zmi/__init__.py:123
 msgid "List of security plug-ins"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/__init__.py:154
+#: ./src/pyams_security_views/zmi/__init__.py:163
 msgid "Search into folder"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/__init__.py:181
+#: ./src/pyams_security_views/zmi/__init__.py:207
 msgid "Plug-in is enabled"
 msgstr ""
 
@@ -111,86 +120,82 @@ msgstr ""
 msgid "Management interface"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/login.py:50
+#: ./src/pyams_security_views/zmi/login.py:49
 msgid "Login form"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/login.py:60
+#: ./src/pyams_security_views/zmi/login.py:59
 msgid "Login form configuration"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/login.py:61
+#: ./src/pyams_security_views/zmi/login.py:60
 msgid "Form properties"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/login.py:98
+#: ./src/pyams_security_views/zmi/login.py:97
 msgid ""
 "Open registration can be used when you want external users to be able to freely register their user account.\n"
 "You then have to select the users folder into which their profile will be stored.\n"
 "THIS CAN BE DANGEROUS! You should enable this feature carefully..."
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/templates/parent-roles.pt:6
-msgid "Inherited roles"
-msgstr ""
-
-#: ./src/pyams_security_views/zmi/plugin/group.py:66
+#: ./src/pyams_security_views/zmi/plugin/group.py:67
 msgid "Add groups folder..."
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/group.py:104
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:155
+#: ./src/pyams_security_views/zmi/plugin/group.py:106
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:158
 msgid "Title"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/group.py:139
+#: ./src/pyams_security_views/zmi/plugin/group.py:155
 msgid "List of folder groups"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/group.py:174
+#: ./src/pyams_security_views/zmi/plugin/group.py:182
 msgid "Add group"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/group.py:184
+#: ./src/pyams_security_views/zmi/plugin/group.py:192
 msgid "New local group"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/group.py:185
+#: ./src/pyams_security_views/zmi/plugin/group.py:193
 msgid "New local group properties"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/group.py:214
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:293
+#: ./src/pyams_security_views/zmi/plugin/group.py:222
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:301
 msgid "Specified login is already used."
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/group.py:242
+#: ./src/pyams_security_views/zmi/plugin/group.py:250
 #, python-format
 msgid "Group: {}"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/group.py:244
+#: ./src/pyams_security_views/zmi/plugin/group.py:252
 msgid "Group properties"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/__init__.py:64
+#: ./src/pyams_security_views/zmi/plugin/__init__.py:63
 #, python-format
 msgid "New plug-in: {}"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/__init__.py:66
+#: ./src/pyams_security_views/zmi/plugin/__init__.py:65
 msgid "New plug-in properties"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/__init__.py:103
+#: ./src/pyams_security_views/zmi/plugin/__init__.py:102
 msgid "Specified prefix is already used!"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/__init__.py:147
+#: ./src/pyams_security_views/zmi/plugin/__init__.py:146
 msgid "Plug-in properties"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/__init__.py:174
+#: ./src/pyams_security_views/zmi/plugin/__init__.py:173
 #, python-format
 msgid "Plug-in: {}"
 msgstr ""
@@ -217,117 +222,114 @@ msgid ""
 "setting the password value to '*****' will leave the password as-is..."
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:72
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:74
 msgid "Add local users folder..."
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:101
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:116
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:103
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:118
 msgid "Users search form"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:143
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:146
 msgid "Login"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:167
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:170
 msgid "Mail address"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:179
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:182
 msgid "Account has password set"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:196
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:199
 msgid "Account is activated"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:220
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:237
 msgid "Search results"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:244
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:252
 msgid "Add user"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:254
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:262
 msgid "New local user"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:255
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:263
 msgid "New local user properties"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:296
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:578
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:304
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:591
 msgid "User password was not confirmed correctly."
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:310
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:318
 msgid "New user was created successfully!"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:319
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:326
 msgid "Change password"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:322
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:329
 msgid "Refresh secret"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:325
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:332
 msgid "Enable"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:329
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:336
 msgid "Disable"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:341
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:565
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:348
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:578
 #, python-format
 msgid "User: {}"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:343
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:350
 msgid "User properties"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:372
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:379
 msgid "Refresh activation secret and send a new activation link to this user"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:377
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:384
 msgid "Re-enable user profile"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:381
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:388
 msgid "Disable user profile temporarily will forbid login with this account..."
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:476
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:483
 msgid ""
 "This profile has been deactivated!<br /> A new activation code has been "
 "created and sent to this user!"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:504
-msgid "Enabled user!"
-msgstr ""
-
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:506
-msgid "User has been enabled and can now log-in!"
-msgstr ""
-
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:532
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:513
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:544
 msgid "Disabled user!"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:534
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:514
+msgid "User has been enabled and can now log-in!"
+msgstr ""
+
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:545
 msgid "User has been disabled and can't log in anymore!"
 msgstr ""
 
-#: ./src/pyams_security_views/zmi/plugin/userfolder.py:567
+#: ./src/pyams_security_views/zmi/plugin/userfolder.py:580
 msgid "Change user password"
 msgstr ""
 
@@ -453,19 +455,23 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: ./src/pyams_security_views/skin/login.py:96
+#: ./src/pyams_security_views/skin/login.py:67
+msgid "Authentication required"
+msgstr ""
+
+#: ./src/pyams_security_views/skin/login.py:100
 msgid "Please enter valid credentials"
 msgstr ""
 
-#: ./src/pyams_security_views/skin/login.py:112
+#: ./src/pyams_security_views/skin/login.py:116
 msgid "You must authenticate"
 msgstr ""
 
-#: ./src/pyams_security_views/skin/login.py:229
+#: ./src/pyams_security_views/skin/login.py:233
 msgid ""
 "Missing security manager utility. Please contact your system administrator!"
 msgstr ""
 
-#: ./src/pyams_security_views/skin/login.py:236
+#: ./src/pyams_security_views/skin/login.py:240
 msgid "Invalid credentials!"
 msgstr ""

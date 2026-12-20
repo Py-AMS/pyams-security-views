@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE 1.0\n"
-"POT-Creation-Date: 2025-01-19 10:34+0100\n"
+"POT-Creation-Date: 2026-12-19 21:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,9 +15,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Lingua 3.10.dev0\n"
 
-#: src/pyams_security_views/widget/principal.py:72
+#: src/pyams_security_views/widget/principal.py:74
 msgid "No selected principal"
 msgstr "Aucun mandataire sélectionné"
+
+#: src/pyams_security_views/widget/principal.py:75
+msgid "Enter text to search principals..."
+msgstr "Saisissez du texte pour rechercher des mandataires..."
 
 #: src/pyams_security_views/zmi/notifications.py:50
 msgid "Notifications"
@@ -61,51 +65,56 @@ msgstr ""
 "ci sera toujours acceptée ; seules les origines \"externes\" doivent être "
 "précisées."
 
-#: src/pyams_security_views/zmi/policy.py:71
-#: src/pyams_security_views/zmi/policy.py:115
-#: src/pyams_security_views/zmi/policy.py:123
+#: src/pyams_security_views/zmi/policy.py:69
+#: src/pyams_security_views/zmi/policy.py:113
+#: src/pyams_security_views/zmi/policy.py:121
 msgid "User roles"
 msgstr "Habilitations"
 
-#: src/pyams_security_views/zmi/policy.py:80
+#: src/pyams_security_views/zmi/policy.py:78
 msgid "Granted object roles"
 msgstr "Rôles accordés aux utilisateurs"
 
-#: src/pyams_security_views/zmi/policy.py:148
+#: src/pyams_security_views/zmi/policy.py:146
 msgid "Roles are not defined for this context!"
 msgstr "Aucun rôle n'est défini dans ce contexte !"
 
-#: src/pyams_security_views/zmi/policy.py:206
-#: src/pyams_security_views/zmi/policy.py:216
+#: src/pyams_security_views/zmi/policy.py:214
+#: src/pyams_security_views/zmi/templates/parent-roles.pt:6
+msgid "Inherited roles"
+msgstr "Autres rôles hérités"
+
+#: src/pyams_security_views/zmi/policy.py:240
+#: src/pyams_security_views/zmi/policy.py:250
 msgid "Security policy"
 msgstr "Politique de sécurité"
 
-#: src/pyams_security_views/zmi/policy.py:217
+#: src/pyams_security_views/zmi/policy.py:251
 msgid "Security policy management"
 msgstr "Paramètres de la politique de sécurité"
 
 #. Default: Security manager
-#: src/pyams_security_views/zmi/__init__.py:72
+#: src/pyams_security_views/zmi/__init__.py:85
 msgid "security-manager-menu"
 msgstr "Sécurité"
 
-#: src/pyams_security_views/zmi/__init__.py:95
+#: src/pyams_security_views/zmi/__init__.py:108
 msgid "Security"
 msgstr "Sécurité"
 
-#: src/pyams_security_views/zmi/__init__.py:108
+#: src/pyams_security_views/zmi/__init__.py:121
 msgid "Security plug-ins"
 msgstr "Modules de sécurité"
 
-#: src/pyams_security_views/zmi/__init__.py:110
+#: src/pyams_security_views/zmi/__init__.py:123
 msgid "List of security plug-ins"
 msgstr "Liste des modules de sécurité"
 
-#: src/pyams_security_views/zmi/__init__.py:154
+#: src/pyams_security_views/zmi/__init__.py:163
 msgid "Search into folder"
 msgstr "Rechercher dans le dossier"
 
-#: src/pyams_security_views/zmi/__init__.py:181
+#: src/pyams_security_views/zmi/__init__.py:207
 msgid "Plug-in is enabled"
 msgstr "Plug-in actif"
 
@@ -126,19 +135,19 @@ msgstr "Modules de la politique de sécurité"
 msgid "Management interface"
 msgstr "Interface d'administration"
 
-#: src/pyams_security_views/zmi/login.py:50
+#: src/pyams_security_views/zmi/login.py:49
 msgid "Login form"
 msgstr "Écran de connexion"
 
-#: src/pyams_security_views/zmi/login.py:60
+#: src/pyams_security_views/zmi/login.py:59
 msgid "Login form configuration"
 msgstr "Configuration de l'écran de connexion"
 
-#: src/pyams_security_views/zmi/login.py:61
+#: src/pyams_security_views/zmi/login.py:60
 msgid "Form properties"
 msgstr "Propriétés du formulaire"
 
-#: src/pyams_security_views/zmi/login.py:98
+#: src/pyams_security_views/zmi/login.py:97
 msgid ""
 "Open registration can be used when you want external users to be able to "
 "freely register their user account.\n"
@@ -154,67 +163,63 @@ msgstr ""
 "qu'avec précaution ! Vous devez notamment vous assurer qu'aucune permission "
 "importante n'a été accordée aux utilisateurs authentifiés..."
 
-#: src/pyams_security_views/zmi/templates/parent-roles.pt:6
-msgid "Inherited roles"
-msgstr "Autres rôles hérités"
-
-#: src/pyams_security_views/zmi/plugin/group.py:66
+#: src/pyams_security_views/zmi/plugin/group.py:67
 msgid "Add groups folder..."
 msgstr "Ajouter un dossier de groupes..."
 
-#: src/pyams_security_views/zmi/plugin/group.py:104
-#: src/pyams_security_views/zmi/plugin/userfolder.py:155
+#: src/pyams_security_views/zmi/plugin/group.py:106
+#: src/pyams_security_views/zmi/plugin/userfolder.py:158
 msgid "Title"
 msgstr "Nom"
 
-#: src/pyams_security_views/zmi/plugin/group.py:139
+#: src/pyams_security_views/zmi/plugin/group.py:155
 msgid "List of folder groups"
 msgstr "Groupes d'utilisateurs"
 
-#: src/pyams_security_views/zmi/plugin/group.py:174
+#: src/pyams_security_views/zmi/plugin/group.py:182
 msgid "Add group"
 msgstr "Ajouter un groupe"
 
-#: src/pyams_security_views/zmi/plugin/group.py:184
+#: src/pyams_security_views/zmi/plugin/group.py:192
 msgid "New local group"
 msgstr "Nouveau groupe d'utilisateurs"
 
-#: src/pyams_security_views/zmi/plugin/group.py:185
+#: src/pyams_security_views/zmi/plugin/group.py:193
 msgid "New local group properties"
 msgstr "Propriétés du nouveau groupe"
 
-#: src/pyams_security_views/zmi/plugin/group.py:214
-#: src/pyams_security_views/zmi/plugin/userfolder.py:293
+#: src/pyams_security_views/zmi/plugin/group.py:222
+#: src/pyams_security_views/zmi/plugin/userfolder.py:301
 msgid "Specified login is already used."
 msgstr "Le login indiqué est déjà utilisé."
 
-#: src/pyams_security_views/zmi/plugin/group.py:242
+#: src/pyams_security_views/zmi/plugin/group.py:250
 #, python-format
 msgid "Group: {}"
 msgstr "Groupe : {}"
 
-#: src/pyams_security_views/zmi/plugin/group.py:244
+#: src/pyams_security_views/zmi/plugin/group.py:252
 msgid "Group properties"
 msgstr "Propriétés du groupe"
 
-#: src/pyams_security_views/zmi/plugin/__init__.py:64
+#: src/pyams_security_views/zmi/plugin/__init__.py:63
 #, python-format
 msgid "New plug-in: {}"
 msgstr "Nouveau module : {}"
 
-#: src/pyams_security_views/zmi/plugin/__init__.py:66
+#: src/pyams_security_views/zmi/plugin/__init__.py:65
 msgid "New plug-in properties"
 msgstr "Propriétés du nouveau module"
 
-#: src/pyams_security_views/zmi/plugin/__init__.py:103
+#: src/pyams_security_views/zmi/plugin/__init__.py:102
 msgid "Specified prefix is already used!"
 msgstr "Le préfixe indiqué est déjà utilisé !"
 
-#: src/pyams_security_views/zmi/plugin/__init__.py:147
+#: src/pyams_security_views/zmi/plugin/__init__.py:146
 msgid "Plug-in properties"
 msgstr "Propriétés du module"
 
-#: src/pyams_security_views/zmi/plugin/__init__.py:174
+#: src/pyams_security_views/zmi/plugin/__init__.py:173
 #, python-format
 msgid "Plug-in: {}"
 msgstr "Module : {}"
@@ -248,97 +253,97 @@ msgstr ""
 "se connecter (il restera utilisable pour des tâches internes) ; en indiquant "
 "la valeur '*****', le mot de passe ne sera pas modifié..."
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:72
+#: src/pyams_security_views/zmi/plugin/userfolder.py:74
 msgid "Add local users folder..."
 msgstr "Ajouter un dossier d'utilisateurs locaux..."
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:101
-#: src/pyams_security_views/zmi/plugin/userfolder.py:116
+#: src/pyams_security_views/zmi/plugin/userfolder.py:103
+#: src/pyams_security_views/zmi/plugin/userfolder.py:118
 msgid "Users search form"
 msgstr "Rechercher des utilisateurs"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:143
+#: src/pyams_security_views/zmi/plugin/userfolder.py:146
 msgid "Login"
 msgstr "Identifiant"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:167
+#: src/pyams_security_views/zmi/plugin/userfolder.py:170
 msgid "Mail address"
 msgstr "Adresse de messagerie"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:179
+#: src/pyams_security_views/zmi/plugin/userfolder.py:182
 msgid "Account has password set"
 msgstr "Le mot de passe est renseigné"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:196
+#: src/pyams_security_views/zmi/plugin/userfolder.py:199
 msgid "Account is activated"
 msgstr "Le profil est activé"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:220
+#: src/pyams_security_views/zmi/plugin/userfolder.py:237
 msgid "Search results"
 msgstr "Résultats de la recherche"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:244
+#: src/pyams_security_views/zmi/plugin/userfolder.py:252
 msgid "Add user"
 msgstr "Ajouter un utilisateur"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:254
+#: src/pyams_security_views/zmi/plugin/userfolder.py:262
 msgid "New local user"
 msgstr "Nouvel utilisateur"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:255
+#: src/pyams_security_views/zmi/plugin/userfolder.py:263
 msgid "New local user properties"
 msgstr "Propriétés du nouvel utilisateur"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:296
-#: src/pyams_security_views/zmi/plugin/userfolder.py:578
+#: src/pyams_security_views/zmi/plugin/userfolder.py:304
+#: src/pyams_security_views/zmi/plugin/userfolder.py:591
 msgid "User password was not confirmed correctly."
 msgstr "Le mot de passe n'a pas été confirmé correctement."
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:310
+#: src/pyams_security_views/zmi/plugin/userfolder.py:318
 msgid "New user was created successfully!"
 msgstr "Le compte utilisateur a été créé avec succès !"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:319
+#: src/pyams_security_views/zmi/plugin/userfolder.py:326
 msgid "Change password"
 msgstr "Modifier le mot de passe"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:322
+#: src/pyams_security_views/zmi/plugin/userfolder.py:329
 msgid "Refresh secret"
 msgstr "Réinitialiser le secret"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:325
+#: src/pyams_security_views/zmi/plugin/userfolder.py:332
 msgid "Enable"
 msgstr "Activer"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:329
+#: src/pyams_security_views/zmi/plugin/userfolder.py:336
 msgid "Disable"
 msgstr "Désactiver"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:341
-#: src/pyams_security_views/zmi/plugin/userfolder.py:565
+#: src/pyams_security_views/zmi/plugin/userfolder.py:348
+#: src/pyams_security_views/zmi/plugin/userfolder.py:578
 #, python-format
 msgid "User: {}"
 msgstr "Utilisateur : {}"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:343
+#: src/pyams_security_views/zmi/plugin/userfolder.py:350
 msgid "User properties"
 msgstr "Propriétés de l'utilisateur"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:372
+#: src/pyams_security_views/zmi/plugin/userfolder.py:379
 msgid "Refresh activation secret and send a new activation link to this user"
 msgstr "Génère une nouvelle clé d'activation qui sera envoyée à l'utilisateur"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:377
+#: src/pyams_security_views/zmi/plugin/userfolder.py:384
 msgid "Re-enable user profile"
 msgstr "Ré-activer le compte"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:381
+#: src/pyams_security_views/zmi/plugin/userfolder.py:388
 msgid "Disable user profile temporarily will forbid login with this account..."
 msgstr ""
 "Désactiver ce compte utilisateur empêchera toute connexion jusqu'à sa "
 "réactivation..."
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:476
+#: src/pyams_security_views/zmi/plugin/userfolder.py:483
 msgid ""
 "This profile has been deactivated!<br /> A new activation code has been "
 "created and sent to this user!"
@@ -346,27 +351,24 @@ msgstr ""
 "Le compte a été désactivé !<br />Un nouveau lien d'activation a été créé et "
 "transmis à l'utilisateur..."
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:504
-msgid "Enabled user!"
-msgstr "Compte activé !"
+#: src/pyams_security_views/zmi/plugin/userfolder.py:513
+#: src/pyams_security_views/zmi/plugin/userfolder.py:544
+msgid "Disabled user!"
+msgstr "Compte désactivé !"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:506
+#: src/pyams_security_views/zmi/plugin/userfolder.py:514
 msgid "User has been enabled and can now log-in!"
 msgstr ""
 "Le compte utilisateur a été activé et peut maintenant être utilisé pour se "
 "connecter !"
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:532
-msgid "Disabled user!"
-msgstr "Compte désactivé !"
-
-#: src/pyams_security_views/zmi/plugin/userfolder.py:534
+#: src/pyams_security_views/zmi/plugin/userfolder.py:545
 msgid "User has been disabled and can't log in anymore!"
 msgstr ""
 "Le compte utilisateur a été désactivé et ne peut plus être utilisé pour se "
 "connecter..."
 
-#: src/pyams_security_views/zmi/plugin/userfolder.py:567
+#: src/pyams_security_views/zmi/plugin/userfolder.py:580
 msgid "Change user password"
 msgstr "Modifier le mot de passe"
 
@@ -508,24 +510,32 @@ msgstr "Annuler"
 msgid "Cancel"
 msgstr "Annuler"
 
-#: src/pyams_security_views/skin/login.py:96
+#: src/pyams_security_views/skin/login.py:67
+#, fuzzy
+msgid "Authentication required"
+msgstr "Ajouter un utilisateur système"
+
+#: src/pyams_security_views/skin/login.py:100
 msgid "Please enter valid credentials"
 msgstr "Paramètres de connexion"
 
-#: src/pyams_security_views/skin/login.py:112
+#: src/pyams_security_views/skin/login.py:116
 msgid "You must authenticate"
 msgstr "Vous devez vous authentifier !"
 
-#: src/pyams_security_views/skin/login.py:229
+#: src/pyams_security_views/skin/login.py:233
 msgid ""
 "Missing security manager utility. Please contact your system administrator!"
 msgstr ""
 "Aucun gestionnaire de sécurité n'est disponible. Veuillez contacter votre "
 "administrateur !"
 
-#: src/pyams_security_views/skin/login.py:236
+#: src/pyams_security_views/skin/login.py:240
 msgid "Invalid credentials!"
 msgstr "Vos paramètres de connexion sont incorrects !"
+
+#~ msgid "Enabled user!"
+#~ msgstr "Compte activé !"
 
 #~ msgid "User ID (login or email address)"
 #~ msgstr "Identifiant (code utilisateur ou adresse de messagerie)"
@@ -550,9 +560,6 @@ msgstr "Vos paramètres de connexion sont incorrects !"
 
 #~ msgid "Add groups folder plug-in"
 #~ msgstr "Ajouter un dossier de groupes d'utilisateurs"
-
-#~ msgid "Add admin authentication plug-in"
-#~ msgstr "Ajouter un utilisateur système"
 
 #~ msgid "Add users folder plug-in"
 #~ msgstr "Ajouter un groupe d'utilisateurs"

@@ -72,6 +72,8 @@ class PrincipalWidget(SelectWidget):
     """Principal widget"""
 
     placeholder = _("No selected principal")
+    prompt_message = _("Enter text to search principals...")
+
     separator = '|'
 
     _ajax_url = None
